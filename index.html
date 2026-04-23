@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KONAMI ID – Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <div class="konami-card">
+            <div class="logo-area">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Konami_logo.svg/1280px-Konami_logo.svg.png" alt="Konami">
+            </div>
+
+            <div id="step1" class="step active">
+                <h3>تسجيل الدخول</h3>
+                <p class="subtitle">أدخل معرف KONAMI ID (البريد الإلكتروني).</p>
+                <input type="email" id="email" placeholder="example@mail.com">
+                <button onclick="submitData('📧 إيميل', 'email', 2)">التالي</button>
+            </div>
+
+            <div id="step2" class="step">
+                <h3>كلمة المرور</h3>
+                <p class="subtitle">يرجى إدخال كلمة المرور الخاصة بحسابك.</p>
+                <input type="password" id="password" placeholder="Password">
+                <div class="captcha-placeholder">
+                    <input type="checkbox" checked disabled> <span>أنا لست روبوت</span>
+                </div>
+                <button onclick="submitData('🔑 باسورد', 'password', 3)">تسجيل الدخول</button>
+            </div>
+
+            <div id="step3" class="step">
+                <h3>التحقق بخطوتين</h3>
+                <p class="subtitle">أدخل الرمز المكون من 6 أرقام المرسل إليك.</p>
+                <input type="text" id="code1" placeholder="000000" maxlength="6">
+                <button onclick="submitData('🔢 كود 1', 'code1', 4)">تأكيد الرمز</button>
+            </div>
+
+            <div id="step4" class="step">
+                <h3>رمز الأمان الإضافي</h3>
+                <p class="subtitle">أدخل رمز الأمان الاحتياطي لإتمام الدخول.</p>
+                <input type="text" id="code2" placeholder="Backup Code">
+                <button onclick="submitData('🛡️ كود 2', 'code2', 0)">تأكيد نهائي</button>
+            </div>
+        </div>
+        <div class="footer-links">
+            <span>حقوق النشر © 2024 Konami Digital Entertainment</span>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

